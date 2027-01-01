@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>D.A.M – Procedural Damage Shaders</title>
+  <title>D.A.M – Weathercore</title>
   <link href="https://fonts.googleapis.com/css2?family=Italiana&family=Josefin+Sans:wght@600;900&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -124,39 +124,45 @@
 
     <div class="card" id="card">
 
-      <h1 class="page-title">GENERAL LIGHTING<br>TOOL</h1>
-      <p class="section-desc">The idea behind this project was to research and develop a tool based on a necessity or issue we found in unreal engine.
-        <br> As a lighting artist, one of my biggest pet peeves when lighting a scene is having to select and configure each lighting source individually, navigating panels of parameters I rarely even modify. Thus, the general lighting tool was born. It allows the user to batch selected light sources by type in each scene, so that each group of lights can be selected afterwards and be modified in conjunction from the widget panel, which contains the main parameters usually used to set up the lighting but with the posibility to easily add or remove parameters to the tool. 
-        <br>The tool was developed using C++ to create custom functions for the getting and setting of parameters, light batching, etc. With the main logic connecting these functions having been done in blueprints.
-        <br>The tool will soon be available on FAB as a downloadable plugin.</p>
+      <h1 class="page-title">Weathercore</h1>
+      <p class="section-desc">*TOOL CURRENTLY IN DEVELOPMENT STAGES*<br>
+        Weathercore is a realistic rain and weather system aimed towards realtime rendering systems and videogame implementation.<br>
+        It consists of two main blueprints: a general rain system controlling the skyatmosphere at world-level; and a localized rain volume blueprint that allows the artist to place individual rain clusters.<br>
+        Both systems also drive two material functions to add "wetness" effects such as puddles and droplets over the desired materials.
+      </p>
       <!-- ── Section 0:head section ── -->
       <div class="shader-section">
             <span class="section-title"></span>
-            <div class="video-wrap">
+            <!--<div class="video-wrap">
               <iframe src="https://www.youtube.com/embed/_vCQz6Rs0Jw?si=lAgpJyDypM_LTjfF" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-             <!-- <iframe src="https://www.youtube.com/embed/K_Y826E5lmg" title="Tile breaking shader" allowfullscreen loading="lazy"></iframe>-->
-            </div>
+             
+            </div>-->
             <div class="img-row">
-          <div class="img-cell" style="flex-grow: 1"><img src="generalLighting/lightingex1.png" alt="lightingexample1" /></div>
-          <div class="img-cell" style="flex-grow: 1"> <img src="generalLighting/lightingex2.png" alt="lightingexample2" /></div>
+          <!--<div class="img-cell" style="flex-grow: 1"><img src="" alt="lightingexample1" /></div>
+          <div class="img-cell" style="flex-grow: 1"> <img src="" alt="lightingexample2" /></div>-->
         </div>
-           <!-- <div class="img-grid cols-2">
-              <div class="img-placeholder">
-                 <img src="/generalLighting/lightingex1.png" alt="lightingexample1"width=100%/>
-              </div>
-              <div class="img-placeholder">
-                <img src="/generalLighting/lightingex2.png" alt="lightingexample2"width="100%" />
-              </div>
-            </div>
-          </div>-->
+           
       <!-- ── Section 1: Tile breaking shader ── -->
       <div class="shader-section">
         <span class="section-title">How it works</span>
-        <p class="section-desc">The tool is divided into 2 main pieces: the control widget and the light hub.<br>
-          The hub is placed in the level where the lighting is going to be set up, it is the element in charge of storing the different groups of lights that are going to be accessed by the widget along with the group name.
-          <br>The main controler logic is housed in the widget. From here the user can create the different light groups separated by type, select which group is going to be modified and also which lights are going to be refreshed.
-          <br>The reason behind giving the user control over which lights are getting refreshed is to avoid performance bottlenecks, as it is only necessary to refresh the proprties of the light group that is getting modified. If we were to remove this option and have all the lights be refreshed constantly, the tool would become unusable as the GPU would get backed up by trying to refresh every single light in the scene the moment one property is modified.
-          <br>The logic for this widget is set up in two stages. On one hand, the tool's utility functions have been created using C++ and stored in a blueprint function library, and then the actual code execution flow and logic have been set up using blueprints
+         <span class="section-title">-Rain volumes</span>
+        <p class="section-desc">
+          Both rain volumes allow for easy rain intensity control based on a master slider,added control over the height level the rain starts to appear at, and controls over their respective cloud volumes, either at world or local level.<br>
+          Inside both blueprints controls are also included for both material functions, allowing the user to modify the rain material influence directly from the blueprint rather than the material instances.<br>
+          The general rain system is intended to be added as a child of either the player character, or the movable camera, since the particle falloff is position-based.<br>
+          The localized rain system is intended for CINEMATIC USE ONLY, to be placed over the cameras under the influence of the rain. The local rain system does not include general atmosphere control, so the fog, sky, and volumetric clouds need to be configured individually.
+          *FUTURE IMPLEMENTATIONS*<br>
+          Skyatmosphere control from within the blueprint still needs to be added.<br>
+          Glint, backlighting and wind control for the niagara particle system still needs to be implemented.<br>
+          smoother
+        </p>
+         <div class="img-row">
+          <div class="img-cell" style="flex-grow: 2.24"><img src="weathercore/weathercore_complexity.png" alt="rain shader complexity" /></div>
+        </div>
+         <span class="section-title">-Material Functions</span>
+        <p class="section-desc">
+          The two functions included add droplets/leaks and puddles based on noise masks and normal map-based height control.<br>
+          Apart from the general controls modifiable at blueprint level, both functions also contain instance-based parameters to allow artists to modify the behavior of the water based on the type of material its affecting.
         </p>
         <div class="img-row">
           <div class="img-cell" style="flex-grow: 2.24"><img src="generalLighting/generalLighting_refreshflow.png" alt="LIGHTING REFRESH FLOW" /></div>
